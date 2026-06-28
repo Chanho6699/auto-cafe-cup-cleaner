@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+myenv/
+.env
+
+# Flask / local runtime
+instance/
+.webassets-cache
+static/image.jpg
+
+# IDE
+.idea/
+.vscode/
+*.iml
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Packaging
+build/
+dist/
+*.egg-info/

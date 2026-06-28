@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="utf-8">
+    <title>Auto Cup Cleaner Manager</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/paho-mqtt/1.0.2/mqttws31.min.js" type="text/javascript"></script>
+    <script src="{{ url_for('static', filename='mqttio.js') }}" type="text/javascript"></script>
+    <link rel="stylesheet" href="{{ url_for('static', filename='managerStyle.css') }}">
+
+    <script>
+        window.addEventListener("load", function () {
+            const url = new String(document.location);
+            let ip = (url.split("//"))[1];
+            ip = (ip.split(":"))[0];
+            document.getElementById("ip").innerHTML = ip;
+
+            // 웹페이지 로드 완료 시 자동 연결
+            connect();
+        });
+
+        function openImage() {
+            window.open("/showimage", "_blank");
+        }
+    </script>
+</head>
+<body>
+    <h2>Auto Cup Cleaner Manager</h2>
+
+    <div class="connection-info">
+        ip: <span id="ip"></span><br>
+        port: <span id="port">{{ port }}</span>
+    </div>
+    <hr>
+
+    현재 쌓인 컵의 개수 : <div id="cup">0</div>
+    <hr>
+
+    <button class="action-button" onclick="openImage()">수거함 촬영: 상태보기</button>
+    <hr>
+
+    <fieldset>
+        <legend>기기 작동 제어</legend>
+        <form id="setStateForm">
+            <label>
+                작동
+                <input type="radio" id="run" name="state" value="1" onclick="return publish('state', this.value)" checked>
+            </label>
+            <label>
+                중지
+                <input type="radio" id="stop" name="state" value="0" onclick="return publish('state', this.value)">
+            </label>
+        </form>
+    </fieldset>
+    <hr>
+
+    <input type="button" value="log 보기" id="logButton" onclick="logState()">
+    <div id="log"></div>
+</body>
+</html>
